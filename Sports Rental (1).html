@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Sport Equipment Rental System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: rgba(30, 41, 59, 0.6);
+            --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --accent-solid: #6366f1;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg-color: #020617;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .main-header {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            display: none; 
+        }
+
+        .dashboard-navigation {
+            display: none; 
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            background-color: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-btn.active {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        .view-panel {
+            display: none;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .view-panel.active-panel { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Portal */
+        .portal-welcome-box {
+            text-align: center;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        .portal-logo { font-size: 4rem; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .portal-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+        }
+        .portal-desc { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px auto; line-height: 1.8; font-weight: 300; }
+        .portal-action-btn {
+            background: var(--accent-gradient); color: white; padding: 18px 45px; font-size: 1.2rem; font-weight: 600;
+            font-family: 'Poppins', sans-serif; border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5); transition: all 0.3s ease;
+        }
+        .portal-action-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 35px rgba(99, 102, 241, 0.7); }
+
+        h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+        h2::before { content: ''; display: inline-block; width: 8px; height: 24px; background: var(--accent-gradient); border-radius: 4px; }
+
+        label { display: block; margin-top: 20px; font-weight: 600; color: #cbd5e1; font-size: 0.95rem; margin-bottom: 10px; }
+        input[type="text"], input[type="number"], select {
+            width: 100%; padding: 15px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--glass-border);
+            border-radius: 12px; box-sizing: border-box; font-size: 1rem; color: #ffffff; font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--accent-solid); background: rgba(0, 0, 0, 0.4); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+
+        /* Grid */
+        .catalog-container {
+            max-height: 400px; overflow-y: auto; padding: 5px 15px 15px 5px; margin-bottom: 20px;
+            background: rgba(0,0,0,0.1); border-radius: 16px; border: 1px solid var(--glass-border);
+        }
+        .catalog-container::-webkit-scrollbar { width: 8px; }
+        .catalog-container::-webkit-scrollbar-track { background: transparent; }
+        .catalog-container::-webkit-scrollbar-thumb { background: var(--accent-solid); border-radius: 10px; }
+
+        .category-title {
+            font-size: 1.05rem; color: #60a5fa; margin: 25px 0 15px 10px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px;
+        }
+        .category-title:first-child { margin-top: 10px; }
+
+        .equipment-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; padding: 0 10px; }
+
+        .eq-card {
+            background: rgba(30, 41, 59, 0.5); border: 2px solid transparent; border-radius: 14px; padding: 16px;
+            cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; position: relative;
+            user-select: none;
+        }
+        .eq-card:hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-3px); border-color: rgba(99, 102, 241, 0.4); }
+        
+        .eq-card.in-cart { border-color: var(--success); background: rgba(16, 185, 129, 0.1); }
+        .qty-badge {
+            position: absolute; top: -8px; right: -8px; background: var(--success); color: white;
+            font-size: 0.8rem; font-weight: bold; width: 24px; height: 24px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s;
+        }
+        .eq-card.in-cart .qty-badge { opacity: 1; }
+
+        .eq-name { font-weight: 600; font-size: 1rem; margin-bottom: 8px; color: #ffffff; }
+        .eq-price {
+            font-family: 'Courier New', monospace; color: #4ade80; font-size: 0.85rem; font-weight: bold;
+            background: rgba(74, 222, 128, 0.1); padding: 4px 8px; border-radius: 6px; align-self: flex-start;
+        }
+
+        /* Cart Summary UI */
+        .cart-summary {
+            background: rgba(15, 23, 42, 0.8); border: 1px solid var(--accent-solid); border-radius: 12px;
+            padding: 20px; margin-bottom: 25px; display: none;
+        }
+        .cart-summary h3 { margin: 0 0 15px 0; font-size: 1.1rem; color: #fff; display: flex; justify-content: space-between;}
+        .clear-cart-btn {
+            background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; border-radius: 6px;
+            padding: 4px 10px; font-size: 0.8rem; cursor: pointer; transition: all 0.2s;
+        }
+        .clear-cart-btn:hover { background: #ef4444; color: white; }
+        .cart-item-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.95rem; color: #cbd5e1; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 8px;}
+        
+        .action-btn {
+            width: 100%; background: var(--accent-gradient); color: white; padding: 16px; border: none;
+            border-radius: 12px; font-weight: 600; font-size: 1.1rem; font-family: 'Poppins', sans-serif;
+            cursor: pointer; margin-top: 20px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .action-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4); }
+        .action-btn.danger { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); }
+
+        .receipt-wrapper {
+            margin-top: 30px; padding: 25px; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--accent-solid); border-radius: 12px; font-family: 'Courier New', monospace;
+            white-space: pre-line; display: none; color: #e2e8f0; font-size: 1rem; line-height: 1.6;
+        }
+
+        /* Financials & Table */
+        .grid-analytics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+        @media (max-width: 800px) { .grid-analytics { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 500px) { .grid-analytics { grid-template-columns: 1fr; } }
+        .metric-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); border-radius: 16px;
+            padding: 20px; position: relative; overflow: hidden; transition: transform 0.3s ease;
+        }
+        .metric-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.05); }
+        .metric-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; }
+        .metric-card.wheeled::before { background: #3b82f6; } .metric-card.racket::before { background: #a855f7; }
+        .metric-card.ball::before { background: #f59e0b; } .metric-card.water::before { background: #06b6d4; }
+        .metric-card.fitness::before { background: #10b981; } .metric-card.outdoor::before { background: #f43f5e; }
+        
+        .card-header-title { font-size: 1.1rem; font-weight: 600; color: #ffffff; margin-bottom: 5px; }
+        .card-header-subtitle { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 15px; text-transform: uppercase; }
+        .data-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 8px; }
+        .net-total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; color: var(--success); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; margin-top: 12px; }
+        
+        .grand-total-banner { margin-top: 35px; padding: 25px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(59, 130, 246, 0.3); color: white; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; font-weight: 600; }
+        .grand-total-amount { font-size: 2rem; font-weight: 700; background: linear-gradient(to right, #4ade80, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .table-container { width: 100%; overflow-x: auto; margin-top: 15px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.2); }
+        .rental-table { width: 100%; border-collapse: collapse; color: var(--text-main); font-size: 0.95rem; }
+        .rental-table th, .rental-table td { padding: 14px; text-align: left; border-bottom: 1px solid var(--glass-border); }
+        .rental-table th { background: rgba(255, 255, 255, 0.05); color: #94a3b8; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
+        .rental-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+        
+        .select-btn { background: var(--accent-solid); color: white; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; font-family: 'Poppins', sans-serif; }
+        .select-btn:hover { background: #4f46e5; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4); }
+        .rcpt-badge { background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 6px; font-family: monospace; font-size: 0.85rem;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="mainHeader" class="main-header">SPORT EQUIPMENT RENTAL</h1>
+
+    <div id="topNav" class="dashboard-navigation">
+        <button id="btnNavRent" class="nav-btn" onclick="navigateToPanel('rent')">Rental Processing</button>
+        <button id="btnNavReturn" class="nav-btn" onclick="navigateToPanel('return')">Returns & Penalties</button>
+        <button id="btnNavHome" class="nav-btn" onclick="navigateToPanel('home')">Financial Overview</button>
+    </div>
+
+    <div id="panelWelcome" class="view-panel active-panel">
+        <div class="portal-welcome-box">
+            <div class="portal-logo">⚡</div>
+            <h1 class="portal-title">Welcome to Sport System Pro</h1>
+            <p class="portal-desc">An advanced Integrated Sports Equipment Management System. Process multi-item rentals, generate unique receipts, and manage financials seamlessly.</p>
+            <button type="button" class="portal-action-btn" onclick="navigateToPanel('rent')">Initialize Rental Process ➔</button>
+        </div>
+    </div>
+
+    <div id="panelRent" class="view-panel">
+        <h2>New Rental Configuration</h2>
+        <form id="formRentElement">
+            <label>Customer Full Name</label>
+            <input type="text" id="inCustName" placeholder="e.g., John Doe" autocomplete="off">
+
+            <label>Select Inventory Assets (Click to add to cart)</label>
+            <div class="catalog-container">
+                <div id="dynamicGrid"></div>
+            </div>
+
+            <div id="cartSummaryBox" class="cart-summary">
+                <h3>Shopping Cart <button type="button" class="clear-cart-btn" onclick="clearCart()">Clear Cart</button></h3>
+                <div id="cartItemsList"></div>
+            </div>
+
+            <label style="margin-top:0;">Overall Rental Duration (Days)</label>
+            <input type="number" id="inRentDays" min="1" value="1" placeholder="e.g., 2">
+
+            <button type="button" class="action-btn" onclick="submitRentalTransaction()">Generate Unified Receipt</button>
+        </form>
+        <div id="boxRentReceipt" class="receipt-wrapper"></div>
+    </div>
+
+    <div id="panelReturn" class="view-panel">
+        <h2>Active Rentals Database</h2>
+        <div class="table-container">
+            <table class="rental-table">
+                <thead>
+                    <tr>
+                        <th>Receipt No.</th>
+                        <th>Customer</th>
+                        <th>Rented Items</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableActiveBody"></tbody>
+            </table>
+        </div>
+
+        <form id="formReturnElement" style="margin-top: 30px;">
+            <label>Verify Returning Receipt</label>
+            <select id="inReturnEquip">
+                <option value="" disabled selected hidden>-- Please select a receipt from the table above --</option>
+            </select>
+            <label>Overdue Duration (Days Late)</label>
+            <input type="number" id="inLateDays" min="0" placeholder="Enter 0 if returned strictly on time">
+            <button type="button" class="action-btn danger" onclick="submitReturnTransaction()">Process Return & Assess Fees</button>
+        </form>
+        <div id="boxReturnReceipt" class="receipt-wrapper"></div>
+    </div>
+
+    <div id="panelHome" class="view-panel">
+        <h2>Financial Analytics Dashboard</h2>
+        <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
+            <label style="margin-top: 0; white-space: nowrap;">Target Month:</label>
+            <select id="dashboardMonthFilter" onchange="renderFinancialData()" style="margin-top: 0;">
+                <option value="" disabled selected hidden>-- Select Month --</option>
+                <option value="January">January</option><option value="February">February</option>
+                <option value="March">March</option><option value="April">April</option>
+                <option value="May">May</option><option value="June">June</option>
+                <option value="July">July</option><option value="August">August</option>
+                <option value="September">September</option><option value="October">October</option>
+                <option value="November">November</option><option value="December">December</option>
+            </select>
+        </div>
+        <div class="grid-analytics">
+            <div class="metric-card wheeled"><div class="card-header-title">Wheeled Sports</div><div class="data-row"><span>Base Rent:</span><span id="lblWheeledRent">RM 0.00</span></div><div class="data-row"><span>Late Fees:</span><span id="lblWheeledPen">RM 0.00</span></div><div class="net-total-row"><span>Net:</span><span id="lblWheeledTot">RM 0.00</span></div></div>
+            <div class="metric-card racket"><div class="card-header-title">Racket Sports</div><div class="data-row"><span>Base Rent:</span><span id="lblRackRent">RM 0.00</span></div><div class="data-row"><span>Late Fees:</span><span id="lblRackPen">RM 0.00</span></div><div class="net-total-row"><span>Net:</span><span id="lblRackTot">RM 0.00</span></div></div>
+            <div class="metric-card ball"><div class="card-header-title">Ball Sports</div><div class="data-row"><span>Base Rent:</span><span id="lblBallRent">RM 0.00</span></div><div class="data-row"><span>Late Fees:</span><span id="lblBallPen">RM 0.00</span></div><div class="net-total-row"><span>Net:</span><span id="lblBallTot">RM 0.00</span></div></div>
+            <div class="metric-card water"><div class="card-header-title">Water Sports</div><div class="data-row"><span>Base Rent:</span><span id="lblWaterRent">RM 0.00</span></div><div class="data-row"><span>Late Fees:</span><span id="lblWaterPen">RM 0.00</span></div><div class="net-total-row"><span>Net:</span><span id="lblWaterTot">RM 0.00</span></div></div>
+            <div class="metric-card fitness"><div class="card-header-title">Fitness & Gym</div><div class="data-row"><span>Base Rent:</span><span id="lblFitRent">RM 0.00</span></div><div class="data-row"><span>Late Fees:</span><span id="lblFitPen">RM 0.00</span></div><div class="net-total-row"><span>Net:</span><span id="lblFitTot">RM 0.00</span></div></div>
+            <div class="metric-card outdoor"><div class="card-header-title">Outdoor Camping</div><div class="data-row"><span>Base Rent:</span><span id="lblOutRent">RM 0.00</span></div><div class="data-row"><span>Late Fees:</span><span id="lblOutPen">RM 0.00</span></div><div class="net-total-row"><span>Net:</span><span id="lblOutTot">RM 0.00</span></div></div>
+        </div>
+        <div class="grand-total-banner">
+            <span>AGGREGATED MONTHLY REVENUE</span>
+            <span class="grand-total-amount" id="lblGrandTotal">RM 0.00</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    var arrayRentalRecords = [];
+    var arrayPenaltyRecords = [];
+    var currentCart = {}; 
+    var receiptCounter = 1000; 
+
+    const catalogData = {
+        "🚴 WHEELED SPORTS": { "Bicycle": 20, "Skateboard": 12, "Rollerblades": 12 },
+        "🎾 RACKET SPORTS": { "Tennis Racket": 10, "Badminton Racket": 8, "Ping Pong Set": 4 },
+        "⚽ BALL SPORTS": { "Basketball": 5, "Futsal / Football": 7, "Volleyball": 5 },
+        "🌊 WATER SPORTS": { "Kayak": 35, "Paddleboard": 30, "Life Jacket": 10 },
+        "🏋️ FITNESS & GYM": { "Dumbbell Set": 15, "Resistance Bands": 5, "Yoga Mat": 5 },
+        "🏕️ OUTDOOR & CAMPING": { "Camping Tent": 40, "Portable Stove": 20, "Sleeping Bag": 15 }
+    };
+
+    const itemToCategoryMap = {};
+    for (const [catName, items] of Object.entries(catalogData)) {
+        for (const itemName of Object.keys(items)) {
+            itemToCategoryMap[itemName] = catName;
+        }
+    }
+
+    const rateList = {};
+    Object.values(catalogData).forEach(cat => Object.assign(rateList, cat));
+
+    const penaltyRates = {
+        "Bicycle": 5, "Skateboard": 4, "Rollerblades": 4, "Tennis Racket": 3, "Badminton Racket": 3, "Ping Pong Set": 1,
+        "Basketball": 2, "Futsal / Football": 2, "Volleyball": 2, "Kayak": 10, "Paddleboard": 8, "Life Jacket": 3,
+        "Dumbbell Set": 5, "Resistance Bands": 2, "Yoga Mat": 2, "Camping Tent": 15, "Portable Stove": 5, "Sleeping Bag": 5
+    };
+
+    window.onload = function() {
+        renderGrid();
+        navigateToPanel('welcome'); 
+        
+        var currentMonthName = captureSystemTimestamp().monthExtracted;
+        document.getElementById("dashboardMonthFilter").value = currentMonthName;
+        renderFinancialData();
+    };
+
+    function renderGrid() {
+        let html = "";
+        for (const [category, items] of Object.entries(catalogData)) {
+            html += `<div class="category-title">${category}</div><div class="equipment-grid">`;
+            for (const [itemName, price] of Object.entries(items)) {
+                let safeId = itemName.replace(/[^a-zA-Z0-9]/g, '');
+                html += `
+                    <div class="eq-card" id="card-${safeId}" onclick="addToCart('${itemName}', '${safeId}')">
+                        <div class="qty-badge" id="badge-${safeId}">0</div>
+                        <div class="eq-name">${itemName}</div>
+                        <div class="eq-price">RM ${price} / day</div>
+                    </div>`;
+            }
+            html += `</div>`;
+        }
+        document.getElementById("dynamicGrid").innerHTML = html;
+    }
+
+    function navigateToPanel(targetPanelId) {
+        document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active-panel'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        if (targetPanelId === 'welcome') {
+            document.getElementById('topNav').style.display = 'none';
+            document.getElementById('mainHeader').style.display = 'none';
+            document.getElementById('panelWelcome').classList.add('active-panel');
+        } else {
+            document.getElementById('topNav').style.display = 'flex';
+            document.getElementById('mainHeader').style.display = 'block';
+            if (targetPanelId === 'home') {
+                document.getElementById('btnNavHome').classList.add('active');
+                document.getElementById('panelHome').classList.add('active-panel');
+                renderFinancialData();
+            } else if (targetPanelId === 'rent') {
+                document.getElementById('btnNavRent').classList.add('active');
+                document.getElementById('panelRent').classList.add('active-panel');
+            } else if (targetPanelId === 'return') {
+                document.getElementById('btnNavReturn').classList.add('active');
+                document.getElementById('panelReturn').classList.add('active-panel');
+                document.getElementById('boxReturnReceipt').style.display = 'none';
+                refreshActiveRentalsTable();
+            }
+        }
+    }
+
+    // --- CART LOGIC WITH INTERACTIVE QUANTITY CONTROLS ---
+    function addToCart(itemName, safeId) {
+        if(currentCart[itemName]) {
+            currentCart[itemName]++;
+        } else {
+            currentCart[itemName] = 1;
+        }
+        
+        let card = document.getElementById(`card-${safeId}`);
+        let badge = document.getElementById(`badge-${safeId}`);
+        card.classList.add("in-cart");
+        badge.innerText = currentCart[itemName];
+        
+        updateCartUI();
+    }
+
+    function adjustCartQuantity(itemName, safeId, change) {
+        if (!currentCart[itemName]) return;
+
+        currentCart[itemName] += change;
+
+        let card = document.getElementById(`card-${safeId}`);
+        let badge = document.getElementById(`badge-${safeId}`);
+
+        if (currentCart[itemName] <= 0) {
+            delete currentCart[itemName];
+            if (card) card.classList.remove("in-cart");
+            if (badge) badge.innerText = "0";
+        } else {
+            if (badge) badge.innerText = currentCart[itemName];
+        }
+
+        updateCartUI();
+    }
+
+    function clearCart() {
+        currentCart = {};
+        document.querySelectorAll('.eq-card').forEach(card => card.classList.remove("in-cart"));
+        document.querySelectorAll('.qty-badge').forEach(badge => badge.innerText = "0");
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        let box = document.getElementById("cartSummaryBox");
+        let list = document.getElementById("cartItemsList");
+        
+        if(Object.keys(currentCart).length === 0) {
+            box.style.display = "none";
+            return;
+        }
+        
+        box.style.display = "block";
+        let html = "";
+        let subtotalPerDay = 0;
+
+        for (const [item, qty] of Object.entries(currentCart)) {
+            let itemCost = rateList[item] * qty;
+            subtotalPerDay += itemCost;
+            
+            let safeId = item.replace(/[^a-zA-Z0-9]/g, '');
+
+            html += `
+                <div class="cart-item-row">
+                    <span>${item}</span>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="display: flex; align-items: center; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid var(--glass-border); overflow: hidden;">
+                            <button type="button" style="background: transparent; color: var(--text-main); border: none; padding: 5px 12px; cursor: pointer; font-weight: bold; font-size: 1rem; font-family: 'Poppins', sans-serif;" onclick="adjustCartQuantity('${item}', '${safeId}', -1)">-</button>
+                            <span style="padding: 0 5px; min-width: 20px; text-align: center; font-weight: 600; font-size: 0.95rem;">${qty}</span>
+                            <button type="button" style="background: transparent; color: var(--text-main); border: none; padding: 5px 12px; cursor: pointer; font-weight: bold; font-size: 1rem; font-family: 'Poppins', sans-serif;" onclick="adjustCartQuantity('${item}', '${safeId}', 1)">+</button>
+                        </div>
+                        <span style="min-width: 110px; text-align: right; font-family: monospace; color: #4ade80;">RM ${itemCost.toFixed(2)} / day</span>
+                    </div>
+                </div>`;
+        }
+        html += `<div style="text-align:right; margin-top:15px; color:#4ade80; font-weight:bold; font-size: 1.05rem;">Cart Subtotal: RM ${subtotalPerDay.toFixed(2)} / day</div>`;
+        list.innerHTML = html;
+    }
+
+    function captureSystemTimestamp() {
+        var d = new Date();
+        var mths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        var mins = d.getMinutes() < 10 ? "0" + d.getMinutes() : d.getMinutes();
+        return {
+            monthExtracted: mths[d.getMonth()],
+            fullDateLabel: d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear() + " " + d.getHours() + ":" + mins,
+            idPrefix: d.getDate().toString() + (d.getMonth()+1).toString()
+        };
+    }
+
+    function submitRentalTransaction() {
+        var clientName = document.getElementById("inCustName").value.trim();
+        var inDays = document.getElementById("inRentDays").value;
+
+        if (!clientName || Object.keys(currentCart).length === 0 || !inDays) {
+            alert("System Alert: Please enter customer name, select at least one item, and specify duration.");
+            return;
+        }
+
+        var pDays = parseInt(inDays);
+        if (pDays <= 0) { alert("System Alert: Duration must be at least 1 day."); return; }
+
+        var clock = captureSystemTimestamp();
+        receiptCounter++;
+        var currentReceiptNo = `RCPT-${clock.idPrefix}-${receiptCounter}`;
+
+        var grandTotal = 0;
+        var receiptItemsText = "";
+
+        for (const [item, qty] of Object.entries(currentCart)) {
+            let itemCost = (rateList[item] * qty) * pDays;
+            grandTotal += itemCost;
+            receiptItemsText += `> ${item} (x${qty}) ..... RM ${itemCost.toFixed(2)}\n`;
+
+            arrayRentalRecords.push({
+                receiptNo: currentReceiptNo,
+                customerName: clientName, 
+                targetMonth: clock.monthExtracted,
+                equipmentType: item,
+                quantityRented: qty,
+                computedCost: itemCost,
+                isReturned: false
+            });
+        }
+
+        var receipt = document.getElementById("boxRentReceipt");
+        receipt.style.display = "block";
+        receipt.style.color = "#38bdf8";
+        receipt.style.borderLeftColor = "#3b82f6";
+        receipt.innerHTML = 
+            `[ OFFICIAL RENTAL INVOICE ]\n` +
+            `Receipt No : <span style="color:#fff; font-weight:bold;">${currentReceiptNo}</span>\n` +
+            `Time       : ${clock.fullDateLabel}\n` +
+            `Client     : ${clientName}\n` +
+            `Duration   : ${pDays} Days\n` +
+            `-----------------------------------\n` +
+            receiptItemsText +
+            `-----------------------------------\n` +
+            `<span style="color:#4ade80; font-size:1.2rem; font-weight:bold;">TOTAL PAID : RM ${grandTotal.toFixed(2)}</span>`;
+
+        document.getElementById("inCustName").value = "";
+        document.getElementById("inRentDays").value = "1";
+        clearCart();
+        document.getElementById("dashboardMonthFilter").value = clock.monthExtracted;
+    }
+
+    // --- GROUPED RETURN TABLE ---
+    function refreshActiveRentalsTable() {
+        var tbody = document.getElementById("tableActiveBody");
+        var drop = document.getElementById("inReturnEquip");
+        tbody.innerHTML = "";
+        drop.innerHTML = "<option value='' disabled selected hidden>-- Auto-selected via table --</option>";
+        
+        var groupedReceipts = {};
+        arrayRentalRecords.forEach(rec => {
+            if (!rec.isReturned) {
+                if (!groupedReceipts[rec.receiptNo]) {
+                    groupedReceipts[rec.receiptNo] = {
+                        customerName: rec.customerName,
+                        items: []
+                    };
+                }
+                groupedReceipts[rec.receiptNo].items.push(`${rec.equipmentType} (x${rec.quantityRented})`);
+            }
+        });
+
+        var count = 0;
+        Object.keys(groupedReceipts).reverse().forEach(rcpt => {
+            count++;
+            let itemsString = groupedReceipts[rcpt].items.join('<br><span style="color:#64748b; font-size:0.8rem;">+ </span>');
+            let custName = groupedReceipts[rcpt].customerName;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="rcpt-badge">${rcpt}</span></td>
+                    <td style='font-weight:600;'>${custName}</td>
+                    <td>${itemsString}</td>
+                    <td><button type='button' class='select-btn' onclick='autoSelect("${rcpt}")'>Verify Return</button></td>
+                </tr>`;
+            drop.innerHTML += `<option value='${rcpt}'>${rcpt} : ${custName}</option>`;
+        });
+
+        if (count === 0) tbody.innerHTML = "<tr><td colspan='4' style='text-align:center; padding:30px; color:#64748b;'>No active rentals found.</td></tr>";
+    }
+
+    function autoSelect(receiptNo) {
+        document.getElementById("inReturnEquip").value = receiptNo;
+        document.getElementById("inLateDays").focus();
+    }
+
+    // --- BULK RETURN PROCESSING ---
+    function submitReturnTransaction() {
+        var selRcpt = document.getElementById("inReturnEquip").value;
+        var inLate = document.getElementById("inLateDays").value;
+
+        if (!selRcpt || inLate === "") { alert("System Alert: Select a receipt and specify late days."); return; }
+        var pLate = parseInt(inLate);
+        if (pLate < 0) { alert("Late days cannot be negative."); return; }
+
+        var clock = captureSystemTimestamp();
+        var totalPenalty = 0;
+        var receiptText = "";
+        var custName = "";
+
+        arrayRentalRecords.forEach(rec => {
+            if (rec.receiptNo === selRcpt && !rec.isReturned) {
+                rec.isReturned = true;
+                custName = rec.customerName; 
+                
+                var asset = rec.equipmentType;
+                var qty = rec.quantityRented;
+                
+                var itemPenalty = (penaltyRates[asset] || 0) * pLate * qty;
+                totalPenalty += itemPenalty;
+
+                arrayPenaltyRecords.push({ 
+                    targetMonth: clock.monthExtracted, 
+                    equipmentType: asset, 
+                    computedCost: itemPenalty 
+                });
+                
+                receiptText += `> ${asset} (x${qty}) Late Fee ..... RM ${itemPenalty.toFixed(2)}\n`;
+            }
+        });
+
+        var receipt = document.getElementById("boxReturnReceipt");
+        receipt.style.display = "block";
+
+        if (totalPenalty > 0) {
+            receipt.style.color = "#f87171"; 
+            receipt.style.borderLeftColor = "#ef4444";
+            receipt.innerHTML = 
+                `[ RETURN PROCESSING & ASSESSED PENALTY ]\n` +
+                `Receipt Reference : ${selRcpt}\n` +
+                `Client            : ${custName}\n` +
+                `Status            : RETURNED LATE (${pLate} Days Overdue)\n` +
+                `-----------------------------------------\n` +
+                receiptText +
+                `-----------------------------------------\n` +
+                `<span style="color:#ef4444; font-size:1.2rem; font-weight:bold;">TOTAL PENALTY DUE : RM ${totalPenalty.toFixed(2)}</span>`;
+        } else {
+            receipt.style.color = "#4ade80"; 
+            receipt.style.borderLeftColor = "#10b981";
+            receipt.innerHTML = 
+                `[ RETURN PROCESSING STATUS ]\n` +
+                `Receipt Reference : ${selRcpt}\n` +
+                `Client            : ${custName}\n` +
+                `Status            : RETURNED ON TIME\n` +
+                `-----------------------------------------\n` +
+                `All items logged back securely. No penalty assessed.\n` +
+                `-----------------------------------------\n` +
+                `<span style="color:#4ade80; font-size:1.2rem; font-weight:bold;">TOTAL DUE : RM 0.00</span>`;
+        }
+
+        document.getElementById("inLateDays").value = "";
+        refreshActiveRentalsTable();
+    }
+
+    // --- FINANCIAL ANALYTICS LOGIC ---
+    function renderFinancialData() {
+        var selectedMonth = document.getElementById("dashboardMonthFilter").value;
+        if (!selectedMonth) return;
+
+        const metricsUI = {
+            "🚴 WHEELED SPORTS": { rent: "lblWheeledRent", pen: "lblWheeledPen", tot: "lblWheeledTot" },
+            "🎾 RACKET SPORTS": { rent: "lblRackRent", pen: "lblRackPen", tot: "lblRackTot" },
+            "⚽ BALL SPORTS": { rent: "lblBallRent", pen: "lblBallPen", tot: "lblBallTot" },
+            "🌊 WATER SPORTS": { rent: "lblWaterRent", pen: "lblWaterPen", tot: "lblWaterTot" },
+            "🏋️ FITNESS & GYM": { rent: "lblFitRent", pen: "lblFitPen", tot: "lblFitTot" },
+            "🏕️ OUTDOOR & CAMPING": { rent: "lblOutRent", pen: "lblOutPen", tot: "lblOutTot" }
+        };
+
+        const summaryData = {};
+        Object.keys(metricsUI).forEach(cat => {
+            summaryData[cat] = { rent: 0, penalty: 0 };
+        });
+
+        arrayRentalRecords.forEach(rec => {
+            if (rec.targetMonth === selectedMonth) {
+                let cat = itemToCategoryMap[rec.equipmentType];
+                if (cat && summaryData[cat]) {
+                    summaryData[cat].rent += rec.computedCost;
+                }
+            }
+        });
+
+        arrayPenaltyRecords.forEach(pen => {
+            if (pen.targetMonth === selectedMonth) {
+                let cat = itemToCategoryMap[pen.equipmentType];
+                if (cat && summaryData[cat]) {
+                    summaryData[cat].penalty += pen.computedCost;
+                }
+            }
+        });
+
+        var monthlyGrandTotal = 0;
+
+        Object.keys(summaryData).forEach(cat => {
+            let rentVal = summaryData[cat].rent;
+            let penVal = summaryData[cat].penalty;
+            let netTotal = rentVal + penVal;
+            monthlyGrandTotal += netTotal;
+
+            document.getElementById(metricsUI[cat].rent).innerText = "RM " + rentVal.toFixed(2);
+            document.getElementById(metricsUI[cat].pen).innerText = "RM " + penVal.toFixed(2);
+            document.getElementById(metricsUI[cat].tot).innerText = "RM " + netTotal.toFixed(2);
+        });
+
+        document.getElementById("lblGrandTotal").innerText = "RM " + monthlyGrandTotal.toFixed(2);
+    }
+</script>
+</body>
+</html>
